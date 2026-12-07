@@ -152,7 +152,7 @@ void loop()
     wantedSpeedL = round(wantedSpeedL / SPEED_RESOLUTION) * SPEED_RESOLUTION;
 
     if(wantedSpeedR ==0 && wantedSpeedL == 0){
-        //Stop();
+        Stop();
     }
     GetSpeed();
 
@@ -356,8 +356,8 @@ void UpdateMotors()
         (now - lastControlTime)
         / 1000.0;
 
-    SetMotorLDirection(wantedSpeedL<0);
-    SetMotorRDirection(wantedSpeedR<0);
+    SetMotorLDirection(wantedSpeedL>0);
+    SetMotorRDirection(wantedSpeedR>0);
 
     //SetMotorLDirection(1);
     //SetMotorRDirection(1);
