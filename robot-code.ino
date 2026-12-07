@@ -356,11 +356,11 @@ void UpdateMotors()
         (now - lastControlTime)
         / 1000.0;
 
-    //SetMotorLDirection(wantedSpeedL>0);
-    //SetMotorRDirection(wantedSpeedR>0);
+    SetMotorLDirection(wantedSpeedL>0);
+    SetMotorRDirection(wantedSpeedR>0);
 
-   // SetMotorLDirection(1);
-    //SetMotorRDirection(1);
+    SetMotorLDirection(1);
+    SetMotorRDirection(1);
     double wantedSpeedL2 = abs(wantedSpeedL);
     double wantedSpeedR2 = abs(wantedSpeedR);
     if (dt <= 0)
