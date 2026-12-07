@@ -156,7 +156,7 @@ void loop()
     }
     GetSpeed();
 
-    if (millis() - lastControlTime >= 20)
+    if (millis() - lastControlTime >= SPEED_WINDOW_MS)
     {
         UpdateMotors();
     }
@@ -409,11 +409,11 @@ void UpdateMotors()
 
     analogWrite(
         PWMA,
-       (int) 200);
+       (int) m2Power);
 
     analogWrite(
         PWMB,
-        (int)200);
+        (int)0);
 }
 
 // =====================================================
@@ -498,7 +498,5 @@ ISR(PCINT2_vect)
 
     prevM2State = m2State;
 }
-else{
-        rejectedEdges2++;
-    }
+
 }
