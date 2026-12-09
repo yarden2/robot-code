@@ -409,11 +409,11 @@ void UpdateMotors()
 
     analogWrite(
         PWMA,
-       (int) m1Power);
+       (int) m2Power);
 
     analogWrite(
         PWMB,
-        (int)m2Power);
+        (int)m1Power);
 }
 
 // =====================================================
