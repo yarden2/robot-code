@@ -14,7 +14,7 @@ volatile unsigned long lastM1EdgeMicros = 0;
 volatile unsigned long lastM2EdgeMicros = 0;
 volatile unsigned long lastM1Period = 0;
 
-volatile long rejectedEdges1 = 0;2
+volatile long rejectedEdges1 = 0;
 volatile long rejectedEdges2 = 0;
 volatile bool m1NewPeriod = false;
 const int filter = 5000;
