@@ -18,7 +18,7 @@ volatile long rejectedEdges1 = 0;
 volatile long rejectedEdges2 = 0;
 volatile bool m1NewPeriod = false;
 const int filter = 5000;
-const unsigned long SPEED_WINDOW_MS = 1000;
+const unsigned long SPEED_WINDOW_MS = 200;
 const int AIN1 = 8;
 const int AIN2 = 12;
 const float maxSpeed = 80;
@@ -26,13 +26,13 @@ char rxBuffer[32];
 byte rxIndex = 0;
 int lastM1Ticks = 0;
 int lastM2Ticks = 0;
-const int BIN1 = 2;
+const int BIN1 = 9;
 const int BIN2 = 7;
 
 const int STBY = 4;
 
 const int M1_TICK_PIN = 3;
-const int M2_TICK_PIN = 6;
+const int M2_TICK_PIN = 2;
 
 
 
@@ -122,10 +122,10 @@ void setup()
     prevM1State = digitalRead(M1_TICK_PIN);
     prevM2State = digitalRead(M2_TICK_PIN);
 
-    PCICR |= (1 << PCIE2);
+   PCICR |= (1 << PCIE2);
 
-    PCMSK2 |= (1 << PCINT19);
-    PCMSK2 |= (1 << PCINT22);
+PCMSK2 |= (1 << PCINT19); // D3
+PCMSK2 |= (1 << PCINT18); // D2
 
     sei();
 
@@ -152,7 +152,7 @@ void loop()
     wantedSpeedL = round(wantedSpeedL / SPEED_RESOLUTION) * SPEED_RESOLUTION;
 
     if(wantedSpeedR ==0 && wantedSpeedL == 0){
-        Stop();
+        //Stop();
     }
     GetSpeed();
 
@@ -459,11 +459,8 @@ void DriveAngle(double speed,double angle){
 
 ISR(PCINT2_vect)
 {
-    bool m1State =
-        (PIND & (1 << PD3));
-
-    bool m2State =
-        (PIND & (1 << PD6));
+   bool m1State = (PIND & (1 << PD3)); // D3
+    bool m2State = (PIND & (1 << PD2)); // D2
 
     
   if (m1State != prevM1State)
