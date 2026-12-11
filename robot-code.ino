@@ -370,10 +370,10 @@ void UpdateMotors()
         now;
 
     double error1 =
-        wantedSpeedL2 - m1Speed;
+        wantedSpeedR2 - m1Speed;
 
     double error2 =
-        wantedSpeedR2 - m2Speed;
+        wantedSpeedL2 - m2Speed;
 
     m1Integral += error1 * dt;
     m2Integral += error2 * dt;
