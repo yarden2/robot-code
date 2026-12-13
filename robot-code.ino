@@ -84,7 +84,7 @@ double m1PrevError = 0;
 double m2PrevError = 0;
 
 const double Kp = 1.5;
-const double Ki = 1;
+const double Ki = 0;
 const double Kd = 0;
 
 unsigned long lastControlTime = 0;
