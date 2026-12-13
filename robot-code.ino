@@ -28,6 +28,9 @@ int lastM1Ticks = 0;
 int lastM2Ticks = 0;
 const int BIN1 = 9;
 const int BIN2 = 7;
+double angularVel = 0;
+double velocity =0;
+double angle = 0;
 
 const int STBY = 4;
 
@@ -40,7 +43,7 @@ const int M2_TICK_PIN = 2;
 // ENCODER
 // =====================================================
 
-const float TICKS_PER_REV = 40.0;
+const float TICKS_PER_REV = 20.0;
 const float WHEEL_DIAMETER = 6.5;
 
 const float DISTANCE_PER_TICK =
@@ -81,7 +84,7 @@ double m1PrevError = 0;
 double m2PrevError = 0;
 
 const double Kp = 1.5;
-const double Ki = 0.5;
+const double Ki = 1;
 const double Kd = 0;
 
 unsigned long lastControlTime = 0;
@@ -175,6 +178,15 @@ void loop()
         Serial.print("m2Ticks:");
         Serial.print(m2Ticks-lastM2Ticks);
 
+        Serial.print(",");
+        
+        Serial.print("m1Ticks total:");
+        Serial.print(m1Ticks);
+
+        Serial.print(",");
+
+        Serial.print("m2Ticks total:");
+        Serial.print(m2Ticks);
         lastM1Ticks = m1Ticks;
         lastM2Ticks = m2Ticks;
 
@@ -192,6 +204,17 @@ void loop()
 
         Serial.print("pwm1:");
         Serial.print(m1Power);
+
+        Serial.print(",");
+
+         Serial.print("angular velocity: ");
+        Serial.print(angularVel);
+        //angle+=angularVel*(SPEED_WINDOW_MS/1000.0);
+
+        Serial.print(",");
+
+        Serial.print("angle: ");
+        Serial.print(angle);
 
         Serial.print(",");
 
@@ -339,6 +362,21 @@ void GetSpeed()
         DISTANCE_PER_TICK *
         scale;
 
+    float linearSpeed = (m1Speed + m2Speed) / 2.0;
+
+    float angularVelocity = (m1Speed - m2Speed) / L;
+    angularVel = angularVelocity *57.2957795;
+
+    float deltaRight = deltaM1 * DISTANCE_PER_TICK;
+    float deltaLeft  = deltaM2 * DISTANCE_PER_TICK;
+
+    float deltaThetaRad =
+    (deltaRight - deltaLeft) / L;
+
+    float deltaThetaDeg =
+    deltaThetaRad * 57.2957795;
+    angle += deltaThetaDeg;
+
     lastSpeedUpdate =
         millis();
 }
@@ -463,11 +501,11 @@ ISR(PCINT2_vect)
     bool m2State = (PIND & (1 << PD2)); // D2
 
     
-  if (m1State != prevM1State)
+  if (m1State != prevM1State )
 {
     unsigned long now = micros();
 
-    if ((now - lastM1EdgeMicros) > filter)
+    if ((now - lastM1EdgeMicros) > filter && m1State == HIGH)
     {
         m1Ticks++;
         lastM1EdgeMicros = now;
@@ -483,7 +521,7 @@ ISR(PCINT2_vect)
 {
     unsigned long now = micros();
 
-    if ((now - lastM2EdgeMicros) > filter)
+    if ((now - lastM2EdgeMicros) > filter&&m2State == HIGH)
     {
         m2Ticks++;
         lastM2EdgeMicros = now;
