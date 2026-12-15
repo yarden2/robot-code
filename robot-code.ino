@@ -8,7 +8,7 @@ const int PWMA = 5;
 const int PWMB = 11;
 
 const double rad = 0.01745329;
-
+const double K2 = 0.02;
 const float L = 14.25;
 volatile unsigned long lastM1EdgeMicros = 0;
 volatile unsigned long lastM2EdgeMicros = 0;
@@ -340,45 +340,35 @@ void GetSpeed()
 
     interrupts();
 
-    long deltaM1 =
-        currentM1 - prevM1Ticks;
-
-    long deltaM2 =
-        currentM2 - prevM2Ticks;
+    long deltaM1 = currentM1 - prevM1Ticks;
+    long deltaM2 = currentM2 - prevM2Ticks;
 
     prevM1Ticks = currentM1;
     prevM2Ticks = currentM2;
 
-    const float scale =
-        1000.0 / SPEED_WINDOW_MS;
+    const float scale = 1000.0 / SPEED_WINDOW_MS;
 
-    m1Speed =
-        deltaM1 *
-        DISTANCE_PER_TICK *
-        scale;
-
-    m2Speed =
-        deltaM2 *
-        DISTANCE_PER_TICK *
-        scale;
+    m1Speed = deltaM1 * DISTANCE_PER_TICK * scale;
+    m2Speed = deltaM2 * DISTANCE_PER_TICK * scale;
 
     float linearSpeed = (m1Speed + m2Speed) / 2.0;
 
-    float angularVelocity = (m1Speed - m2Speed) / L;
-    angularVel = angularVelocity *57.2957795;
+    // Convert wheel speeds to RPM
+    float rightRPM = (m1Speed / (PI * WHEEL_DIAMETER)) * 60.0;
+    float leftRPM = (m2Speed / (PI * WHEEL_DIAMETER)) * 60.0;
 
-    float deltaRight = deltaM1 * DISTANCE_PER_TICK;
-    float deltaLeft  = deltaM2 * DISTANCE_PER_TICK;
+    // Empirical angular velocity model
+    float angularVelocity = K2 * (rightRPM - leftRPM);
 
-    float deltaThetaRad =
-    (deltaRight - deltaLeft) / L;
+    // Convert radians/sec to degrees/sec
+    angularVel = angularVelocity * 57.2957795;
 
-    float deltaThetaDeg =
-    deltaThetaRad * 57.2957795;
-    angle += deltaThetaDeg;
+    // Integrate angular velocity to calculate angle
+    float dt = SPEED_WINDOW_MS / 1000.0;
 
-    lastSpeedUpdate =
-        millis();
+    angle += angularVel * dt;
+
+    lastSpeedUpdate = millis();
 }
 
 // =====================================================
