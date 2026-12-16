@@ -43,7 +43,7 @@ const int M2_TICK_PIN = 2;
 // ENCODER
 // =====================================================
 
-const float TICKS_PER_REV = 20.0;
+const float TICKS_PER_REV = 40.0;
 const float WHEEL_DIAMETER = 6.5;
 
 const float DISTANCE_PER_TICK =
@@ -495,7 +495,7 @@ ISR(PCINT2_vect)
 {
     unsigned long now = micros();
 
-    if ((now - lastM1EdgeMicros) > filter && m1State == HIGH)
+    if ((now - lastM1EdgeMicros) > filter )//&& m1State == HIGH)
     {
         m1Ticks++;
         lastM1EdgeMicros = now;
@@ -511,7 +511,7 @@ ISR(PCINT2_vect)
 {
     unsigned long now = micros();
 
-    if ((now - lastM2EdgeMicros) > filter&&m2State == HIGH)
+    if ((now - lastM2EdgeMicros) > filter)//&&m2State == HIGH)
     {
         m2Ticks++;
         lastM2EdgeMicros = now;
