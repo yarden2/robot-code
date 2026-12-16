@@ -151,8 +151,8 @@ Serial.println(reason);
 
 void loop()
 {
-    wantedSpeedR = 25.5;//round(wantedSpeedR / SPEED_RESOLUTION) * SPEED_RESOLUTION;
-    wantedSpeedL = 20.4;//round(wantedSpeedL / SPEED_RESOLUTION) * SPEED_RESOLUTION;
+    wantedSpeedR = round(wantedSpeedR / SPEED_RESOLUTION) * SPEED_RESOLUTION;
+    wantedSpeedL = round(wantedSpeedL / SPEED_RESOLUTION) * SPEED_RESOLUTION;
 
     if(wantedSpeedR ==0 && wantedSpeedL == 0){
         Stop();
@@ -281,7 +281,10 @@ if (rxBuffer[0] == '(' && comma)
             {
                 // Treat input as a single speed value
                 float speed = (atof(rxBuffer)/10.0)*60;
-
+                if(speed >0){
+                   wantedSpeedR = 25.5;
+                   wantedSpeedL = 20.4;
+                }
                 wantedSpeedR = speed;
                 wantedSpeedL = speed;
 
