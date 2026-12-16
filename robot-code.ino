@@ -151,8 +151,8 @@ Serial.println(reason);
 
 void loop()
 {
-    wantedSpeedR = 15.3;//round(wantedSpeedR / SPEED_RESOLUTION) * SPEED_RESOLUTION;
-    wantedSpeedL = 10.2;//round(wantedSpeedL / SPEED_RESOLUTION) * SPEED_RESOLUTION;
+    wantedSpeedR = 25.5;//round(wantedSpeedR / SPEED_RESOLUTION) * SPEED_RESOLUTION;
+    wantedSpeedL = 20.4;//round(wantedSpeedL / SPEED_RESOLUTION) * SPEED_RESOLUTION;
 
     if(wantedSpeedR ==0 && wantedSpeedL == 0){
         Stop();
