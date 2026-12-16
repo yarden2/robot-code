@@ -8,7 +8,7 @@ const int PWMA = 5;
 const int PWMB = 11;
 
 const double rad = 0.01745329;
-const double K2 = 0.0113636;
+const double K2 = 0.01364177671;
 const float L = 14.25;
 volatile unsigned long lastM1EdgeMicros = 0;
 volatile unsigned long lastM2EdgeMicros = 0;
