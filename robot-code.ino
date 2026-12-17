@@ -285,8 +285,12 @@ if (rxBuffer[0] == '(' && comma)
                    wantedSpeedR = 20.4;
                    wantedSpeedL = 25.5;
                 }
-               // wantedSpeedR = speed;
-                //wantedSpeedL = speed;
+                else{
+
+                
+                wantedSpeedR = speed;
+                wantedSpeedL = speed;
+                }
 
                 //Serial.print("Target=");
                 //Serial.println(speed);
