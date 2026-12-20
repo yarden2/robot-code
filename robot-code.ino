@@ -174,9 +174,7 @@ void loop()
 {
     wantedSpeedR = round(wantedSpeedR / SPEED_RESOLUTION) * SPEED_RESOLUTION;
     wantedSpeedL = round(wantedSpeedL / SPEED_RESOLUTION) * SPEED_RESOLUTION;
-    if(millis() % SPEED_WINDOW_MS==0){
-        ReadMPU();
-    }
+   
     if(wantedSpeedR ==0 && wantedSpeedL == 0){
         Stop();
     }
@@ -184,6 +182,7 @@ void loop()
 
     if (millis() - lastControlTime >= SPEED_WINDOW_MS)
     {
+         ReadMPU();
         UpdateMotors();
     }
 
