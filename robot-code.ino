@@ -17,7 +17,7 @@ volatile unsigned long lastM1Period = 0;
 volatile long rejectedEdges1 = 0;
 volatile long rejectedEdges2 = 0;
 volatile bool m1NewPeriod = false;
-const int filter = 10000;
+const int filter = 5000;
 const unsigned long SPEED_WINDOW_MS = 200;
 const int AIN1 = 8;
 const int AIN2 = 12;
@@ -282,8 +282,8 @@ if (rxBuffer[0] == '(' && comma)
                 // Treat input as a single speed value
                 float speed = (atof(rxBuffer)/10.0)*60;
                 if(speed >0){
-                   wantedSpeedL = 20.4;
-                   wantedSpeedR = 25.5;
+                   wantedSpeedL = 30.6;
+                   wantedSpeedR = 35.7;
                 }
                 else{
 
