@@ -282,8 +282,8 @@ if (rxBuffer[0] == '(' && comma)
                 // Treat input as a single speed value
                 float speed = (atof(rxBuffer)/10.0)*60;
                 if(speed >0){
-                   wantedSpeedR = 20.42;
-                   wantedSpeedL = 25.53;
+                   wantedSpeedR = 30.63;
+                   wantedSpeedL = 35.74;
                 }
                 else{
 
