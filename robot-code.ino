@@ -14,7 +14,7 @@ volatile unsigned long lastM1EdgeMicros = 0;
 volatile unsigned long lastM2EdgeMicros = 0;
 volatile unsigned long lastM1Period = 0;
 
-bool print = 0;
+bool print = 1;
 //gyro stuff
 
 
